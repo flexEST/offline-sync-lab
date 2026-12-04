@@ -1,0 +1,16 @@
+{
+  "clients": ["alice-phone", "bob-tablet"],
+  "initial": {"task-42": "Buy milk"},
+  "before": [
+    {"op": "delete", "client": "alice-phone", "key": "task-42"},
+    {"op": "put", "client": "bob-tablet", "key": "task-42", "value": "Buy oat milk"}
+  ],
+  "reconnect": ["alice-phone", "bob-tablet"],
+  "after": [
+    {"op": "retry", "client": "bob-tablet"},
+    {"op": "sync", "client": "alice-phone"},
+    {"op": "sync", "client": "bob-tablet"}
+  ],
+  "expect_deleted": ["task-42"],
+  "expect_converged": true
+}
